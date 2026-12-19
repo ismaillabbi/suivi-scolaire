@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    // Pas de trait Notifiable : notre table "notifications" a sa propre structure (voir App\Models\Notification).
+    use HasFactory;
 
     // Le modèle garde le nom User (attendu par Laravel) mais lit la table "utilisateurs".
     protected $table = 'utilisateurs';
@@ -29,6 +29,11 @@ class User extends Authenticatable
     public function enseignements(): HasMany
     {
         return $this->hasMany(Enseignement::class, 'enseignant_id');
+    }
+
+    public function notifs(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'utilisateur_id');
     }
 
     public function nomComplet(): string

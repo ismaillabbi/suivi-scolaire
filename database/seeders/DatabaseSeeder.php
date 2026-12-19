@@ -2,11 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Models\Absence;
 use App\Models\Annee;
 use App\Models\Classe;
 use App\Models\Cycle;
 use App\Models\Eleve;
 use App\Models\Enseignement;
+use App\Models\Evaluation;
+use App\Models\Note;
 use App\Models\Matiere;
 use App\Models\Periode;
 use App\Models\User;
@@ -47,6 +50,20 @@ class DatabaseSeeder extends Seeder
         // L'enseignante de démonstration enseigne les mathématiques en 4AM-2.
         Enseignement::create(['enseignant_id' => $prof->id, 'classe_id' => $classe->id, 'matiere_id' => Matiere::where('nom', 'الرياضيات')->value('id')]);
 
-        Periode::create(['nom' => 'الفصل الأول', 'date_debut' => '2026-09-21', 'date_fin' => '2026-12-17', 'annee_scolaire' => '2026/2027']);
+        $t1 = Periode::create(['nom' => 'الفصل الأول', 'date_debut' => '2026-09-21', 'date_fin' => '2026-12-17', 'annee_scolaire' => '2026/2027']);
+        Periode::create(['nom' => 'الفصل الثاني', 'date_debut' => '2027-01-04', 'date_fin' => '2027-03-18', 'annee_scolaire' => '2026/2027']);
+
+        // Notes de démonstration en mathématiques : un devoir publié, un examen pas encore publié.
+        $maths = Matiere::where('nom', 'الرياضيات')->value('id');
+        $devoir = Evaluation::create(['type' => 'devoir', 'date' => '2026-11-10', 'classe_id' => $classe->id, 'matiere_id' => $maths, 'periode_id' => $t1->id, 'publiee' => true]);
+        $examen = Evaluation::create(['type' => 'examen', 'date' => '2026-12-08', 'classe_id' => $classe->id, 'matiere_id' => $maths, 'periode_id' => $t1->id]);
+        foreach ($classe->eleves as $i => $eleve) {
+            Note::create(['eleve_id' => $eleve->id, 'evaluation_id' => $devoir->id, 'valeur' => [15.5, 12, 17.25][$i] ?? 10]);
+            Note::create(['eleve_id' => $eleve->id, 'evaluation_id' => $examen->id, 'valeur' => [14, 11.5, 16][$i] ?? 10]);
+        }
+
+        // Une absence en attente de justification (comme si le parent l'avait envoyée depuis l'application).
+        Absence::create(['eleve_id' => $classe->eleves->first()->id, 'date' => '2026-12-16', 'heure_debut' => '08:00', 'heure_fin' => '09:00',
+            'matiere_id' => $maths, 'enseignant_id' => $prof->id, 'statut' => 'en_attente', 'motif' => 'كان مريضا وزار الطبيب.']);
     }
 }

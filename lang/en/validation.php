@@ -198,6 +198,13 @@ return [
     */
 
     'attributes' => [
+        'notes.*' => 'mark',
+        'type' => 'type',
+        'date' => 'date',
+        'periode_id' => 'term',
+        'heure_debut' => 'start time',
+        'heure_fin' => 'end time',
+        'absents' => 'absent pupils',
         'prenom' => 'first name',
         'telephone' => 'phone',
         'role' => 'role',

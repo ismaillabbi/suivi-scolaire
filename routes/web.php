@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Enseignant;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -50,6 +51,19 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('enseignements', [Admin\EnseignementController::class, 'index'])->name('enseignements.index');
     Route::post('enseignements', [Admin\EnseignementController::class, 'store'])->name('enseignements.store');
     Route::delete('enseignements/{enseignant}/{classe}/{matiere}', [Admin\EnseignementController::class, 'destroy'])->name('enseignements.destroy');
+
+    // Étape 4 : relecture, publication des notes et relevé avec moyennes.
+    Route::get('evaluations', [Admin\EvaluationController::class, 'index'])->name('evaluations.index');
+    Route::get('evaluations/{evaluation}', [Admin\EvaluationController::class, 'show'])->name('evaluations.show');
+    Route::post('evaluations/{evaluation}/publier', [Admin\EvaluationController::class, 'publier'])->name('evaluations.publier');
+    Route::post('evaluations/{evaluation}/depublier', [Admin\EvaluationController::class, 'depublier'])->name('evaluations.depublier');
+    Route::get('releve', Admin\ReleveController::class)->name('releve');
+
+    // Étape 5 : absences et justifications.
+    Route::get('absences', [Admin\AbsenceController::class, 'index'])->name('absences.index');
+    Route::post('absences/{absence}/valider', [Admin\AbsenceController::class, 'valider'])->name('absences.valider');
+    Route::post('absences/{absence}/refuser', [Admin\AbsenceController::class, 'refuser'])->name('absences.refuser');
+    Route::get('absences/{absence}/justificatif', [Admin\AbsenceController::class, 'justificatif'])->name('absences.justificatif');
 });
 
 // Espace enseignant (les pages de notes et d'absences viendront aux étapes suivantes).
@@ -59,4 +73,14 @@ Route::middleware(['auth', 'role:enseignant'])->prefix('enseignant')->name('ense
             'affectations' => $request->user()->enseignements()->with(['classe.annee.cycle', 'matiere'])->get(),
         ]);
     })->name('accueil');
+
+    // Étape 4 : évaluations et saisie des notes (seulement dans les classes affectées).
+    Route::get('notes', [Enseignant\NoteController::class, 'index'])->name('notes.index');
+    Route::post('evaluations', [Enseignant\NoteController::class, 'storeEvaluation'])->name('evaluations.store');
+    Route::get('evaluations/{evaluation}/notes', [Enseignant\NoteController::class, 'saisie'])->name('notes.saisie');
+    Route::put('evaluations/{evaluation}/notes', [Enseignant\NoteController::class, 'enregistrer'])->name('notes.enregistrer');
+
+    // Étape 5 : l'appel (absences par séance).
+    Route::get('absences', [Enseignant\AbsenceController::class, 'index'])->name('absences.index');
+    Route::post('absences', [Enseignant\AbsenceController::class, 'store'])->name('absences.store');
 });

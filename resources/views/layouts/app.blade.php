@@ -39,6 +39,9 @@
         .onglets a { padding: 8px 14px; border: 1px solid #dee2e8; border-radius: 8px; background: #fff; text-decoration: none; color: #212529; }
         .onglets a.actif { background: #1f5fae; color: #fff; border-color: #1f5fae; }
         .chiffres { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+        td.num, th.num { text-align: center; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+        .badge.vert { background: #e3f4ea; color: #22764e; } .badge.orange { background: #fdf0de; color: #b4650f; } .badge.rouge { background: #fbe7e7; color: #a42828; } .badge.gris { background: #eceff3; color: #5a6472; }
         .chiffres .carte strong { display: block; font-size: 34px; color: #1f5fae; }
     </style>
 </head>
@@ -54,8 +57,13 @@
                 <a href="{{ route('admin.comptes.index') }}" class="{{ request()->routeIs('admin.comptes.*') ? 'actif' : '' }}">{{ __('app.comptes') }}</a>
                 <a href="{{ route('admin.eleves.index') }}" class="{{ request()->routeIs('admin.eleves.*') ? 'actif' : '' }}">{{ __('app.eleves_parents') }}</a>
                 <a href="{{ route('admin.enseignements.index') }}" class="{{ request()->routeIs('admin.enseignements.*') ? 'actif' : '' }}">{{ __('app.affectations') }}</a>
+                <a href="{{ route('admin.evaluations.index') }}" class="{{ request()->routeIs('admin.evaluations.*') ? 'actif' : '' }}">{{ __('app.notes') }}</a>
+                <a href="{{ route('admin.releve') }}" class="{{ request()->routeIs('admin.releve') ? 'actif' : '' }}">{{ __('app.releve') }}</a>
+                <a href="{{ route('admin.absences.index') }}" class="{{ request()->routeIs('admin.absences.*') ? 'actif' : '' }}">{{ __('app.justifications') }}</a>
             @else
-                <a href="{{ route('enseignant.accueil') }}" class="actif">{{ __('app.mes_classes') }}</a>
+                <a href="{{ route('enseignant.accueil') }}" class="{{ request()->routeIs('enseignant.accueil') ? 'actif' : '' }}">{{ __('app.mes_classes') }}</a>
+                <a href="{{ route('enseignant.notes.index') }}" class="{{ request()->routeIs('enseignant.notes.*') ? 'actif' : '' }}">{{ __('app.saisie_notes') }}</a>
+                <a href="{{ route('enseignant.absences.index') }}" class="{{ request()->routeIs('enseignant.absences.*') ? 'actif' : '' }}">{{ __('app.absences') }}</a>
             @endif
             <form method="POST" action="{{ route('logout') }}" style="margin-top: 24px">
                 @csrf
