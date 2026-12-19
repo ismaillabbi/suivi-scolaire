@@ -17,7 +17,8 @@ class SetLocale
     // 3) sinon la langue par défaut (config/app.php).
     public function handle(Request $request, Closure $next): Response
     {
-        $langue = $request->user()?->langue ?? $request->session()->get('langue');
+        // L'API n'a pas de session : on ne lit la session que si elle existe.
+        $langue = $request->user()?->langue ?? ($request->hasSession() ? $request->session()->get('langue') : null);
 
         if (in_array($langue, self::LANGUES, true)) {
             App::setLocale($langue);

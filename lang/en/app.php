@@ -1,6 +1,7 @@
 <?php
 
-// Textes de l'interface (en)
+// Traductions (en). Les trois fichiers ar/fr/en doivent avoir les mêmes clés.
+
 return [
     'comptes' => 'Accounts',
     'eleves_parents' => 'Pupils and parents',
@@ -47,6 +48,9 @@ return [
         'matieres' => 'Subjects',
         'absences_jour' => 'Absences today',
         'justifications' => 'Pending justifications',
+        'messages_non_lus' => 'Unread messages',
+        'evaluations_non_publiees' => 'Unpublished assessments',
+        'absences_semaine' => 'Absences this week (my classes)',
     ],
     'onglet' => [
         'cycles' => 'Levels',
@@ -80,6 +84,9 @@ return [
         'heure_debut' => 'Start',
         'heure_fin' => 'End',
         'motif' => 'Reason',
+        'contenu' => 'Text',
+        'titre' => 'Title',
+        'eleve' => 'Pupil',
     ],
     'affectations' => 'Teacher assignments',
     'roles' => [
@@ -154,6 +161,8 @@ return [
         'absence' => ':eleve was absent on :date in :matiere (:seance)',
         'justification_acceptee' => 'Justification accepted for :eleve\'s absence on :date (:matiere)',
         'justification_refusee' => 'Justification refused for :eleve\'s absence on :date (:matiere)',
+        'message' => 'New message from :nom about :eleve',
+        'annonce' => 'New announcement: :titre',
     ],
     'afficher' => 'Show',
     'absent' => 'Absent',
@@ -173,4 +182,30 @@ return [
     'refuser' => 'Refuse',
     'justification_aide' => 'Parents send the justification from the phone app; the absence then becomes pending.',
     'deja_traitee' => 'This request has already been handled.',
+    'notif_titre' => [
+        'note' => 'New mark',
+        'absence' => 'Absence',
+        'justification_acceptee' => 'Excuse accepted',
+        'justification_refusee' => 'Excuse refused',
+        'message' => 'New message',
+        'annonce' => 'Announcement',
+    ],
+    'toute_ecole' => 'Whole school',
+    'messages' => 'Messages',
+    'nouveau_message' => 'New message to a parent',
+    'destinataire' => 'Recipient',
+    'parent_de' => 'parent of',
+    'envoyer' => 'Send',
+    'non_lus' => 'Unread',
+    'ouvrir' => 'Open',
+    'votre_reponse' => 'Your reply…',
+    'interlocuteur_interdit' => 'You cannot write to this person about this pupil.',
+    'annonces' => 'Announcements',
+    'nouvelle_annonce' => 'New announcement',
+    'cible' => 'Audience',
+    'annonce_aide' => 'One-way announcement: parents read it in the app, with no comments, and get a notification.',
+    'annonce_publiee' => 'Announcement published, :n parent(s) notified.',
+    'absences_7_jours' => 'Absences over the last 7 days',
+    'par_classe' => 'By class',
+    'absences_mois' => 'Absences this month',
 ];

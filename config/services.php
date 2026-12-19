@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // Firebase Cloud Messaging (notifications push vers l'application des parents).
+    // FIREBASE_CREDENTIALS : chemin du fichier JSON du compte de service (à ne jamais mettre dans Git).
+    'firebase' => [
+        'credentials' => env('FIREBASE_CREDENTIALS'),
+    ],
+
 ];

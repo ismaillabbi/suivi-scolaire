@@ -6,11 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     // Pas de trait Notifiable : notre table "notifications" a sa propre structure (voir App\Models\Notification).
-    use HasFactory;
+    // HasApiTokens : jetons Sanctum pour l'application mobile.
+    use HasApiTokens, HasFactory;
 
     // Le modèle garde le nom User (attendu par Laravel) mais lit la table "utilisateurs".
     protected $table = 'utilisateurs';
@@ -31,9 +33,26 @@ class User extends Authenticatable
         return $this->hasMany(Enseignement::class, 'enseignant_id');
     }
 
+    // Conversations où l'utilisateur est le parent, ou le membre de l'école.
+    public function conversationsParent(): HasMany
+    {
+        return $this->hasMany(Conversation::class, 'parent_id');
+    }
+
+    public function conversationsPersonnel(): HasMany
+    {
+        return $this->hasMany(Conversation::class, 'interlocuteur_id');
+    }
+
     public function notifs(): HasMany
     {
         return $this->hasMany(Notification::class, 'utilisateur_id');
+    }
+
+    // Le parent ne voit que ses propres enfants : on cherche l'élève parmi eux.
+    public function estParentDe(Eleve $eleve): bool
+    {
+        return $this->role === 'parent' && $this->enfants()->whereKey($eleve->id)->exists();
     }
 
     public function nomComplet(): string

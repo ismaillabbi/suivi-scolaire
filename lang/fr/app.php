@@ -1,6 +1,7 @@
 <?php
 
-// Textes de l'interface (fr)
+// Traductions (fr). Les trois fichiers ar/fr/en doivent avoir les mêmes clés.
+
 return [
     'comptes' => 'Comptes',
     'eleves_parents' => 'Élèves et parents',
@@ -47,6 +48,9 @@ return [
         'matieres' => 'Matières',
         'absences_jour' => 'Absences aujourd\'hui',
         'justifications' => 'Justifications en attente',
+        'messages_non_lus' => 'Messages non lus',
+        'evaluations_non_publiees' => 'Évaluations non publiées',
+        'absences_semaine' => 'Absences de la semaine (mes classes)',
     ],
     'onglet' => [
         'cycles' => 'Cycles',
@@ -80,6 +84,9 @@ return [
         'heure_debut' => 'Début',
         'heure_fin' => 'Fin',
         'motif' => 'Motif',
+        'contenu' => 'Texte',
+        'titre' => 'Titre',
+        'eleve' => 'Élève',
     ],
     'affectations' => 'Affectations',
     'roles' => [
@@ -154,6 +161,8 @@ return [
         'absence' => 'Absence de :eleve le :date en :matiere (:seance)',
         'justification_acceptee' => 'Justification acceptée pour l’absence de :eleve le :date (:matiere)',
         'justification_refusee' => 'Justification refusée pour l’absence de :eleve le :date (:matiere)',
+        'message' => 'Nouveau message de :nom au sujet de :eleve',
+        'annonce' => 'Nouvelle annonce : :titre',
     ],
     'afficher' => 'Afficher',
     'absent' => 'Absent',
@@ -173,4 +182,30 @@ return [
     'refuser' => 'Refuser',
     'justification_aide' => 'Les parents envoient la justification depuis l\'application mobile ; l\'absence passe alors en attente.',
     'deja_traitee' => 'Cette demande a déjà été traitée.',
+    'notif_titre' => [
+        'note' => 'Nouvelle note',
+        'absence' => 'Absence',
+        'justification_acceptee' => 'Justification acceptée',
+        'justification_refusee' => 'Justification refusée',
+        'message' => 'Nouveau message',
+        'annonce' => 'Annonce',
+    ],
+    'toute_ecole' => 'Toute l’école',
+    'messages' => 'Messages',
+    'nouveau_message' => 'Nouveau message à un parent',
+    'destinataire' => 'Destinataire',
+    'parent_de' => 'parent de',
+    'envoyer' => 'Envoyer',
+    'non_lus' => 'Non lus',
+    'ouvrir' => 'Ouvrir',
+    'votre_reponse' => 'Votre réponse…',
+    'interlocuteur_interdit' => 'Vous ne pouvez pas écrire à cette personne au sujet de cet élève.',
+    'annonces' => 'Annonces',
+    'nouvelle_annonce' => 'Nouvelle annonce',
+    'cible' => 'Destinataires',
+    'annonce_aide' => 'Annonce à sens unique : les parents la lisent dans l’application, sans commentaires, et reçoivent une notification.',
+    'annonce_publiee' => 'Annonce publiée, :n parent(s) prévenu(s).',
+    'absences_7_jours' => 'Absences des 7 derniers jours',
+    'par_classe' => 'Par classe',
+    'absences_mois' => 'Absences du mois',
 ];

@@ -2,7 +2,12 @@
 @section('titre', __('app.mes_classes'))
 
 @section('contenu')
-    <div class="carte">{{ __('app.bienvenue') }}, {{ auth()->user()->prenom }}. {{ __('app.bientot') }}</div>
+    <div class="carte">{{ __('app.bienvenue') }}, {{ auth()->user()->prenom }}.</div>
+    <div class="chiffres">
+        @foreach ($chiffres as $cle => $valeur)
+            <div class="carte"><span>{{ __('app.chiffre.'.$cle) }}</span><strong>{{ $valeur }}</strong></div>
+        @endforeach
+    </div>
     <table>
         <tr><th>{{ __('app.onglet.classes') }}</th><th>{{ __('app.champ.matiere') }}</th></tr>
         @forelse ($affectations as $a)

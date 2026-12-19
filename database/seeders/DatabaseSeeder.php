@@ -4,13 +4,15 @@ namespace Database\Seeders;
 
 use App\Models\Absence;
 use App\Models\Annee;
+use App\Models\Annonce;
 use App\Models\Classe;
+use App\Models\Conversation;
 use App\Models\Cycle;
 use App\Models\Eleve;
 use App\Models\Enseignement;
 use App\Models\Evaluation;
-use App\Models\Note;
 use App\Models\Matiere;
+use App\Models\Note;
 use App\Models\Periode;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -65,5 +67,15 @@ class DatabaseSeeder extends Seeder
         // Une absence en attente de justification (comme si le parent l'avait envoyée depuis l'application).
         Absence::create(['eleve_id' => $classe->eleves->first()->id, 'date' => '2026-12-16', 'heure_debut' => '08:00', 'heure_fin' => '09:00',
             'matiere_id' => $maths, 'enseignant_id' => $prof->id, 'statut' => 'en_attente', 'motif' => 'كان مريضا وزار الطبيب.']);
+        // Une absence pas encore justifiée, que le parent peut justifier depuis l'application.
+        Absence::create(['eleve_id' => $classe->eleves->first()->id, 'date' => '2026-12-17', 'heure_debut' => '10:00', 'heure_fin' => '11:00',
+            'matiere_id' => $maths, 'enseignant_id' => $prof->id, 'statut' => 'non_justifiee']);
+
+        // Étape 8 : une conversation de démonstration et une annonce pour toute l'école.
+        $conversation = Conversation::create(['parent_id' => $parent->id, 'interlocuteur_id' => $prof->id, 'eleve_id' => $classe->eleves->first()->id]);
+        $conversation->messages()->create(['expediteur_id' => $parent->id, 'contenu' => 'السلام عليكم أستاذة، كيف حال أمين في الرياضيات؟', 'date_envoi' => now()->subHours(3)]);
+        $conversation->messages()->create(['expediteur_id' => $prof->id, 'contenu' => 'وعليكم السلام، أمين مجتهد، فقط يحتاج مراجعة الكسور.', 'date_envoi' => now()->subHours(2)]);
+        Annonce::create(['titre' => 'عطلة الشتاء', 'contenu' => 'تستأنف الدراسة يوم الأحد 4 جانفي 2027.', 'date_publication' => now()->subDay(),
+            'auteur_id' => User::where('role', 'admin')->value('id')]);
     }
 }

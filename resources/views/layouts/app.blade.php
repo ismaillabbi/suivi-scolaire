@@ -60,11 +60,15 @@
                 <a href="{{ route('admin.evaluations.index') }}" class="{{ request()->routeIs('admin.evaluations.*') ? 'actif' : '' }}">{{ __('app.notes') }}</a>
                 <a href="{{ route('admin.releve') }}" class="{{ request()->routeIs('admin.releve') ? 'actif' : '' }}">{{ __('app.releve') }}</a>
                 <a href="{{ route('admin.absences.index') }}" class="{{ request()->routeIs('admin.absences.*') ? 'actif' : '' }}">{{ __('app.justifications') }}</a>
+                <a href="{{ route('admin.annonces.index') }}" class="{{ request()->routeIs('admin.annonces.*') ? 'actif' : '' }}">{{ __('app.annonces') }}</a>
             @else
                 <a href="{{ route('enseignant.accueil') }}" class="{{ request()->routeIs('enseignant.accueil') ? 'actif' : '' }}">{{ __('app.mes_classes') }}</a>
                 <a href="{{ route('enseignant.notes.index') }}" class="{{ request()->routeIs('enseignant.notes.*') ? 'actif' : '' }}">{{ __('app.saisie_notes') }}</a>
                 <a href="{{ route('enseignant.absences.index') }}" class="{{ request()->routeIs('enseignant.absences.*') ? 'actif' : '' }}">{{ __('app.absences') }}</a>
             @endif
+            {{-- Messagerie commune à l'administration et aux enseignants, avec le nombre de messages non lus. --}}
+            @php($nonLus = \App\Models\Message::nonLusPour(auth()->user()))
+            <a href="{{ route('messages.index') }}" class="{{ request()->routeIs('messages.*') ? 'actif' : '' }}">{{ __('app.messages') }} @if ($nonLus)<span class="badge orange">{{ $nonLus }}</span>@endif</a>
             <form method="POST" action="{{ route('logout') }}" style="margin-top: 24px">
                 @csrf
                 <button type="submit">{{ __('app.deconnexion') }}</button>

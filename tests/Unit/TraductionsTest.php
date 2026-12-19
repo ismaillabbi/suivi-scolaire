@@ -45,7 +45,7 @@ class TraductionsTest extends TestCase
                 $code .= file_get_contents($f->getPathname());
             }
         }
-        foreach (glob($racine.'/app/Http/Controllers/{,*/}*.php', GLOB_BRACE) as $f) {
+        foreach (glob($racine.'/app/{Http/Controllers/{,*/},Models/,Services/}*.php', GLOB_BRACE) as $f) {
             $code .= file_get_contents($f);
         }
         preg_match_all("/__\\('app\\.([a-z_.]+)'/", $code, $trouvees);

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Enseignant;
+use App\Http\Controllers\Personnel;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -64,15 +65,24 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('absences/{absence}/valider', [Admin\AbsenceController::class, 'valider'])->name('absences.valider');
     Route::post('absences/{absence}/refuser', [Admin\AbsenceController::class, 'refuser'])->name('absences.refuser');
     Route::get('absences/{absence}/justificatif', [Admin\AbsenceController::class, 'justificatif'])->name('absences.justificatif');
+
+    // Étape 8 : annonces à sens unique.
+    Route::get('annonces', [Admin\AnnonceController::class, 'index'])->name('annonces.index');
+    Route::post('annonces', [Admin\AnnonceController::class, 'store'])->name('annonces.store');
+    Route::delete('annonces/{annonce}', [Admin\AnnonceController::class, 'destroy'])->name('annonces.destroy');
 });
 
-// Espace enseignant (les pages de notes et d'absences viendront aux étapes suivantes).
+// Étape 8 : messagerie privée avec les parents (administration et enseignants).
+Route::middleware(['auth', 'role:admin,enseignant'])->prefix('messages')->name('messages.')->group(function () {
+    Route::get('/', [Personnel\MessageController::class, 'index'])->name('index');
+    Route::post('/', [Personnel\MessageController::class, 'store'])->name('store');
+    Route::get('{conversation}', [Personnel\MessageController::class, 'show'])->name('show');
+    Route::post('{conversation}', [Personnel\MessageController::class, 'repondre'])->name('repondre');
+});
+
+// Espace enseignant.
 Route::middleware(['auth', 'role:enseignant'])->prefix('enseignant')->name('enseignant.')->group(function () {
-    Route::get('/', function (Request $request) {
-        return view('enseignant.accueil', [
-            'affectations' => $request->user()->enseignements()->with(['classe.annee.cycle', 'matiere'])->get(),
-        ]);
-    })->name('accueil');
+    Route::get('/', Enseignant\AccueilController::class)->name('accueil');
 
     // Étape 4 : évaluations et saisie des notes (seulement dans les classes affectées).
     Route::get('notes', [Enseignant\NoteController::class, 'index'])->name('notes.index');

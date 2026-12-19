@@ -1,6 +1,7 @@
 <?php
 
-// Textes de l'interface (ar)
+// Traductions (ar). Les trois fichiers ar/fr/en doivent avoir les mêmes clés.
+
 return [
     'comptes' => 'الحسابات',
     'eleves_parents' => 'التلاميذ والأولياء',
@@ -47,6 +48,9 @@ return [
         'matieres' => 'المواد',
         'absences_jour' => 'غيابات اليوم',
         'justifications' => 'تبريرات في الانتظار',
+        'messages_non_lus' => 'رسائل غير مقروءة',
+        'evaluations_non_publiees' => 'تقييمات لم تُنشر بعد',
+        'absences_semaine' => 'غيابات هذا الأسبوع في أقسامي',
     ],
     'onglet' => [
         'cycles' => 'الأطوار',
@@ -80,6 +84,9 @@ return [
         'heure_debut' => 'بداية الحصة',
         'heure_fin' => 'نهاية الحصة',
         'motif' => 'السبب',
+        'contenu' => 'النص',
+        'titre' => 'العنوان',
+        'eleve' => 'التلميذ',
     ],
     'affectations' => 'توزيع الأساتذة',
     'roles' => [
@@ -154,6 +161,8 @@ return [
         'absence' => 'غياب :eleve يوم :date في حصة :matiere (:seance)',
         'justification_acceptee' => 'تم قبول تبرير غياب :eleve يوم :date (:matiere)',
         'justification_refusee' => 'تم رفض تبرير غياب :eleve يوم :date (:matiere)',
+        'message' => 'رسالة جديدة من :nom بخصوص :eleve',
+        'annonce' => 'إعلان جديد: :titre',
     ],
     'afficher' => 'عرض',
     'absent' => 'غائب',
@@ -173,4 +182,30 @@ return [
     'refuser' => 'رفض',
     'justification_aide' => 'الأولياء يرسلون التبرير من تطبيق الهاتف، فتصبح حالة الغياب في الانتظار.',
     'deja_traitee' => 'هذا الطلب عولج من قبل.',
+    'notif_titre' => [
+        'note' => 'علامة جديدة',
+        'absence' => 'غياب',
+        'justification_acceptee' => 'قبول التبرير',
+        'justification_refusee' => 'رفض التبرير',
+        'message' => 'رسالة جديدة',
+        'annonce' => 'إعلان',
+    ],
+    'toute_ecole' => 'كل المدرسة',
+    'messages' => 'الرسائل',
+    'nouveau_message' => 'رسالة جديدة إلى وليّ',
+    'destinataire' => 'المرسل إليه',
+    'parent_de' => 'وليّ',
+    'envoyer' => 'إرسال',
+    'non_lus' => 'غير مقروءة',
+    'ouvrir' => 'فتح',
+    'votre_reponse' => 'اكتب ردّك…',
+    'interlocuteur_interdit' => 'لا يمكنك مراسلة هذا الشخص بخصوص هذا التلميذ.',
+    'annonces' => 'الإعلانات',
+    'nouvelle_annonce' => 'إعلان جديد',
+    'cible' => 'الفئة المستهدفة',
+    'annonce_aide' => 'الإعلان في اتجاه واحد: الأولياء يقرؤونه في التطبيق دون تعليقات، ويصلهم إشعار.',
+    'annonce_publiee' => 'تم نشر الإعلان وإشعار :n وليّ.',
+    'absences_7_jours' => 'الغيابات في آخر 7 أيام',
+    'par_classe' => 'حسب القسم',
+    'absences_mois' => 'غيابات هذا الشهر',
 ];
