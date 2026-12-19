@@ -198,6 +198,15 @@ return [
     */
 
     'attributes' => [
+        'prenom' => 'first name',
+        'telephone' => 'phone',
+        'role' => 'role',
+        'langue' => 'language',
+        'date_naissance' => 'date of birth',
+        'classe_id' => 'class',
+        'parent_id' => 'parent',
+        'lien' => 'relationship',
+        'enseignant_id' => 'teacher',
         'nom' => 'name',
         'note_max' => 'grading scale',
         'cycle_id' => 'level',

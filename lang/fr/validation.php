@@ -31,5 +31,18 @@ return [
         'date_fin' => 'date de fin',
         'email' => 'adresse e-mail',
         'password' => 'mot de passe',
+        'prenom' => 'prénom',
+        'telephone' => 'téléphone',
+        'role' => 'rôle',
+        'langue' => 'langue',
+        'date_naissance' => 'date de naissance',
+        'classe_id' => 'classe',
+        'parent_id' => 'parent',
+        'lien' => 'lien',
+        'enseignant_id' => 'enseignant',
+    ],
+    'before' => 'Le champ :attribute doit être avant :date.',
+    'min' => [
+        'string' => 'Le champ :attribute doit contenir au moins :min caractères.',
     ],
 ];

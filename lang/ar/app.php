@@ -2,6 +2,8 @@
 
 // Textes de l'interface (ar)
 return [
+    'comptes' => 'الحسابات',
+    'eleves_parents' => 'التلاميذ والأولياء',
     'nom_app' => 'متابعة التلاميذ',
     'sous_titre' => 'فضاء الإدارة والأساتذة',
     'langue' => 'اللغة',
@@ -53,6 +55,7 @@ return [
         'periodes' => 'الفصول',
     ],
     'champ' => [
+        'nom_personne' => 'اللقب',
         'nom' => 'الاسم',
         'note_max' => 'سلم التنقيط',
         'cycle' => 'الطور',
@@ -63,5 +66,39 @@ return [
         'coefficient' => 'المعامل',
         'date_debut' => 'تاريخ البداية',
         'date_fin' => 'تاريخ النهاية',
+        'prenom' => 'الاسم',
+        'telephone' => 'الهاتف',
+        'role' => 'الدور',
+        'date_naissance' => 'تاريخ الميلاد',
+        'lien' => 'صلة القرابة',
     ],
+    'affectations' => 'توزيع الأساتذة',
+    'roles' => [
+        'enseignant' => 'الأساتذة',
+        'parent' => 'الأولياء',
+        'admin' => 'الإدارة',
+    ],
+    'role' => [
+        'enseignant' => 'أستاذ',
+        'parent' => 'ولي',
+        'admin' => 'إدارة',
+    ],
+    'lien' => [
+        'pere' => 'الأب',
+        'mere' => 'الأم',
+        'tuteur' => 'الوصي',
+    ],
+    'vide_garde' => 'اتركها فارغة لإبقاء القديمة',
+    'enfants' => 'الأبناء',
+    'pas_soi_meme' => 'لا يمكنك حذف حسابك.',
+    'creer_classe_dabord' => 'أنشئ قسما أولا من هيكلة المدرسة.',
+    'toutes' => 'الكل',
+    'parents_de_eleve' => 'أولياء هذا التلميذ',
+    'creer_parent_dabord' => 'لا يوجد حساب ولي غير مرتبط. أنشئه أولا من صفحة',
+    'lier_parent' => 'ربط الولي',
+    'affectation_prealable' => 'أنشئ حسابات الأساتذة والأقسام أولا.',
+    'affecter' => 'تعيين',
+    'affectation_aide' => 'المادة يجب أن تكون في معاملات سنة القسم. إذا كان للمادة أستاذ في هذا القسم، يعوضه الأستاذ الجديد.',
+    'matiere_hors_programme' => 'هذه المادة غير موجودة في معاملات سنة هذا القسم.',
+    'aucune_affectation' => 'لم تعين لك الإدارة أي قسم بعد.',
 ];

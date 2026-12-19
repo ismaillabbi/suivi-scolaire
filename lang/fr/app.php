@@ -2,6 +2,8 @@
 
 // Textes de l'interface (fr)
 return [
+    'comptes' => 'Comptes',
+    'eleves_parents' => 'Élèves et parents',
     'nom_app' => 'Suivi scolaire',
     'sous_titre' => 'Espace administration et enseignants',
     'langue' => 'Langue',
@@ -53,6 +55,7 @@ return [
         'periodes' => 'Trimestres',
     ],
     'champ' => [
+        'nom_personne' => 'Nom',
         'nom' => 'Nom',
         'note_max' => 'Barème',
         'cycle' => 'Cycle',
@@ -63,5 +66,39 @@ return [
         'coefficient' => 'Coefficient',
         'date_debut' => 'Date de début',
         'date_fin' => 'Date de fin',
+        'prenom' => 'Prénom',
+        'telephone' => 'Téléphone',
+        'role' => 'Rôle',
+        'date_naissance' => 'Date de naissance',
+        'lien' => 'Lien',
     ],
+    'affectations' => 'Affectations',
+    'roles' => [
+        'enseignant' => 'Enseignants',
+        'parent' => 'Parents',
+        'admin' => 'Administration',
+    ],
+    'role' => [
+        'enseignant' => 'Enseignant',
+        'parent' => 'Parent',
+        'admin' => 'Administrateur',
+    ],
+    'lien' => [
+        'pere' => 'Père',
+        'mere' => 'Mère',
+        'tuteur' => 'Tuteur',
+    ],
+    'vide_garde' => 'laisser vide pour garder l’ancien',
+    'enfants' => 'Enfants',
+    'pas_soi_meme' => 'Vous ne pouvez pas supprimer votre propre compte.',
+    'creer_classe_dabord' => 'Créez d\'abord une classe dans la structure de l\'école.',
+    'toutes' => 'Toutes',
+    'parents_de_eleve' => 'Parents de l\'élève',
+    'creer_parent_dabord' => 'Aucun compte parent disponible. Créez-le d’abord depuis la page',
+    'lier_parent' => 'Lier le parent',
+    'affectation_prealable' => 'Créez d’abord les comptes enseignants et les classes.',
+    'affecter' => 'Affecter',
+    'affectation_aide' => 'La matière doit figurer dans les coefficients de l\'année de la classe. Si la matière a déjà un enseignant dans cette classe, le nouveau le remplace.',
+    'matiere_hors_programme' => 'Cette matière n\'est pas au programme de l\'année de cette classe.',
+    'aucune_affectation' => 'L\'administration ne vous a encore affecté aucune classe.',
 ];

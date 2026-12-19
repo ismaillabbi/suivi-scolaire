@@ -2,6 +2,8 @@
 
 // Textes de l'interface (en)
 return [
+    'comptes' => 'Accounts',
+    'eleves_parents' => 'Pupils and parents',
     'nom_app' => 'School follow-up',
     'sous_titre' => 'Administration and teachers area',
     'langue' => 'Language',
@@ -53,6 +55,7 @@ return [
         'periodes' => 'Terms',
     ],
     'champ' => [
+        'nom_personne' => 'Last name',
         'nom' => 'Name',
         'note_max' => 'Grading scale',
         'cycle' => 'Level',
@@ -63,5 +66,39 @@ return [
         'coefficient' => 'Coefficient',
         'date_debut' => 'Start date',
         'date_fin' => 'End date',
+        'prenom' => 'First name',
+        'telephone' => 'Phone',
+        'role' => 'Role',
+        'date_naissance' => 'Date of birth',
+        'lien' => 'Relationship',
     ],
+    'affectations' => 'Teacher assignments',
+    'roles' => [
+        'enseignant' => 'Teachers',
+        'parent' => 'Parents',
+        'admin' => 'Administration',
+    ],
+    'role' => [
+        'enseignant' => 'Teacher',
+        'parent' => 'Parent',
+        'admin' => 'Administrator',
+    ],
+    'lien' => [
+        'pere' => 'Father',
+        'mere' => 'Mother',
+        'tuteur' => 'Guardian',
+    ],
+    'vide_garde' => 'leave empty to keep the current one',
+    'enfants' => 'Children',
+    'pas_soi_meme' => 'You cannot delete your own account.',
+    'creer_classe_dabord' => 'Create a class first in the school structure.',
+    'toutes' => 'All',
+    'parents_de_eleve' => 'Pupil\'s parents',
+    'creer_parent_dabord' => 'No parent account available. Create one first on the page',
+    'lier_parent' => 'Link parent',
+    'affectation_prealable' => 'Create teacher accounts and classes first.',
+    'affecter' => 'Assign',
+    'affectation_aide' => 'The subject must be in the coefficients of the class\'s year. If the subject already has a teacher in this class, the new one replaces them.',
+    'matiere_hors_programme' => 'This subject is not in the programme of this class\'s year.',
+    'aucune_affectation' => 'The administration has not assigned you any class yet.',
 ];

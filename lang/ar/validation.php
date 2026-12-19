@@ -31,5 +31,18 @@ return [
         'date_fin' => 'تاريخ النهاية',
         'email' => 'البريد الإلكتروني',
         'password' => 'كلمة المرور',
+        'prenom' => 'الاسم',
+        'telephone' => 'الهاتف',
+        'role' => 'الدور',
+        'langue' => 'اللغة',
+        'date_naissance' => 'تاريخ الميلاد',
+        'classe_id' => 'القسم',
+        'parent_id' => 'الولي',
+        'lien' => 'صلة القرابة',
+        'enseignant_id' => 'الأستاذ',
+    ],
+    'before' => 'حقل :attribute يجب أن يكون قبل :date.',
+    'min' => [
+        'string' => 'حقل :attribute لا يقل عن :min أحرف.',
     ],
 ];

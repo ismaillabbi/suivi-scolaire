@@ -51,6 +51,9 @@
             @if (auth()->user()->role === 'admin')
                 <a href="{{ route('admin.tableau') }}" class="{{ request()->routeIs('admin.tableau') ? 'actif' : '' }}">{{ __('app.tableau_de_bord') }}</a>
                 <a href="{{ route('admin.cycles.index') }}" class="{{ request()->routeIs('admin.cycles.*', 'admin.annees.*', 'admin.classes.*', 'admin.matieres.*', 'admin.programme.*', 'admin.periodes.*') ? 'actif' : '' }}">{{ __('app.structure') }}</a>
+                <a href="{{ route('admin.comptes.index') }}" class="{{ request()->routeIs('admin.comptes.*') ? 'actif' : '' }}">{{ __('app.comptes') }}</a>
+                <a href="{{ route('admin.eleves.index') }}" class="{{ request()->routeIs('admin.eleves.*') ? 'actif' : '' }}">{{ __('app.eleves_parents') }}</a>
+                <a href="{{ route('admin.enseignements.index') }}" class="{{ request()->routeIs('admin.enseignements.*') ? 'actif' : '' }}">{{ __('app.affectations') }}</a>
             @else
                 <a href="{{ route('enseignant.accueil') }}" class="actif">{{ __('app.mes_classes') }}</a>
             @endif

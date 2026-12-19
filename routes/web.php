@@ -41,9 +41,22 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('programme', [Admin\ProgrammeController::class, 'index'])->name('programme.index');
     Route::post('programme', [Admin\ProgrammeController::class, 'store'])->name('programme.store');
     Route::delete('programme/{annee}/{matiere}', [Admin\ProgrammeController::class, 'destroy'])->name('programme.destroy');
+
+    // Étape 3 : comptes, élèves et liens.
+    Route::resource('comptes', Admin\CompteController::class)->except(['create', 'show'])->parameters(['comptes' => 'compte']);
+    Route::resource('eleves', Admin\EleveController::class)->except(['create', 'show'])->parameters(['eleves' => 'eleve']);
+    Route::post('eleves/{eleve}/parents', [Admin\EleveController::class, 'lierParent'])->name('eleves.parents.store');
+    Route::delete('eleves/{eleve}/parents/{parent}', [Admin\EleveController::class, 'delierParent'])->name('eleves.parents.destroy');
+    Route::get('enseignements', [Admin\EnseignementController::class, 'index'])->name('enseignements.index');
+    Route::post('enseignements', [Admin\EnseignementController::class, 'store'])->name('enseignements.store');
+    Route::delete('enseignements/{enseignant}/{classe}/{matiere}', [Admin\EnseignementController::class, 'destroy'])->name('enseignements.destroy');
 });
 
 // Espace enseignant (les pages de notes et d'absences viendront aux étapes suivantes).
 Route::middleware(['auth', 'role:enseignant'])->prefix('enseignant')->name('enseignant.')->group(function () {
-    Route::view('/', 'enseignant.accueil')->name('accueil');
+    Route::get('/', function (Request $request) {
+        return view('enseignant.accueil', [
+            'affectations' => $request->user()->enseignements()->with(['classe.annee.cycle', 'matiere'])->get(),
+        ]);
+    })->name('accueil');
 });
