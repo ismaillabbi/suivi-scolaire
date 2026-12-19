@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // La langue est fixée pour chaque page web.
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+        // "role:admin" vérifie le rôle de l'utilisateur connecté.
+        $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
+        // Un visiteur non connecté est renvoyé vers la page de connexion.
+        $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
